@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEE Midterm Study Guide – Modules 1–6</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #232736;
+    --border: #2e3347;
+    --accent: #6c8ef7;
+    --accent2: #a78bfa;
+    --green: #34d399;
+    --red: #f87171;
+    --yellow: #fbbf24;
+    --text: #e2e8f0;
+    --muted: #8892a4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 15px; line-height: 1.6; }
+
+  /* NAV */
+  nav { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; gap: 4px; padding: 8px 16px; flex-wrap: wrap; }
+  nav button { background: none; border: 1px solid var(--border); color: var(--muted); padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; transition: all .15s; }
+  nav button:hover, nav button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  nav .title { color: var(--accent); font-weight: 700; font-size: 14px; display: flex; align-items: center; margin-right: 8px; }
+
+  /* SECTIONS */
+  .section { display: none; max-width: 900px; margin: 0 auto; padding: 24px 20px 60px; }
+  .section.active { display: block; }
+
+  h1 { font-size: 22px; color: var(--accent); margin-bottom: 6px; }
+  h2 { font-size: 17px; color: var(--accent2); margin: 24px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  h3 { font-size: 15px; color: var(--yellow); margin: 16px 0 6px; }
+  p { margin-bottom: 10px; color: var(--text); }
+  ul, ol { padding-left: 20px; margin-bottom: 10px; }
+  li { margin-bottom: 4px; }
+  strong { color: #fff; }
+  em { color: var(--yellow); font-style: normal; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-bottom: 12px; }
+  .card.green { border-left: 3px solid var(--green); }
+  .card.blue { border-left: 3px solid var(--accent); }
+  .card.purple { border-left: 3px solid var(--accent2); }
+  .card.yellow { border-left: 3px solid var(--yellow); }
+  .card.red { border-left: 3px solid var(--red); }
+
+  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 4px; margin-right: 4px; margin-bottom: 4px; font-weight: 600; }
+  .tag.blue { background: rgba(108,142,247,.2); color: var(--accent); }
+  .tag.green { background: rgba(52,211,153,.2); color: var(--green); }
+  .tag.yellow { background: rgba(251,191,36,.2); color: var(--yellow); }
+  .tag.red { background: rgba(248,113,113,.2); color: var(--red); }
+
+  /* VALUATION TIERS */
+  .tier-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin: 12px 0; }
+  .tier { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 12px; text-align: center; }
+  .tier .val { font-size: 20px; font-weight: 800; color: var(--accent); }
+  .tier .name { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+  th { background: var(--surface2); color: var(--accent); text-align: left; padding: 8px 12px; border-bottom: 2px solid var(--border); }
+  td { padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:hover td { background: var(--surface2); }
+
+  /* QUIZ */
+  .quiz-q { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 14px; }
+  .quiz-q .q-text { font-weight: 600; margin-bottom: 12px; color: #fff; }
+  .quiz-q .q-type { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+  .option { display: flex; align-items: flex-start; gap: 10px; background: var(--surface2); border: 1px solid var(--border); border-radius: 7px; padding: 10px 14px; margin-bottom: 7px; cursor: pointer; transition: all .15s; }
+  .option:hover { border-color: var(--accent); }
+  .option.correct { background: rgba(52,211,153,.15); border-color: var(--green); color: var(--green); }
+  .option.wrong { background: rgba(248,113,113,.12); border-color: var(--red); color: var(--red); }
+  .option.reveal-correct { background: rgba(52,211,153,.15); border-color: var(--green); color: var(--green); }
+  .opt-letter { font-weight: 700; min-width: 20px; color: var(--muted); }
+  .option.correct .opt-letter, .option.reveal-correct .opt-letter { color: var(--green); }
+  .option.wrong .opt-letter { color: var(--red); }
+  .explanation { margin-top: 10px; padding: 10px 14px; background: rgba(108,142,247,.08); border-radius: 7px; font-size: 13px; color: var(--muted); display: none; }
+  .explanation.show { display: block; }
+  .quiz-controls { display: flex; gap: 10px; margin-top: 8px; }
+  .btn { background: var(--accent); color: #fff; border: none; padding: 8px 18px; border-radius: 7px; cursor: pointer; font-size: 13px; font-weight: 600; transition: opacity .15s; }
+  .btn:hover { opacity: .85; }
+  .btn.outline { background: none; border: 1px solid var(--border); color: var(--muted); }
+  .btn.outline:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.green-btn { background: var(--green); color: #000; }
+  .score-bar { background: var(--surface2); border-radius: 8px; padding: 14px 18px; margin-bottom: 16px; display: flex; align-items: center; gap: 16px; }
+  .score-num { font-size: 28px; font-weight: 800; color: var(--accent); }
+
+  /* FLASHCARDS */
+  .flashcard-wrap { perspective: 1000px; margin: 20px auto; max-width: 600px; }
+  .flashcard { width: 100%; min-height: 200px; cursor: pointer; position: relative; transform-style: preserve-3d; transition: transform .5s; }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .card-face { position: absolute; width: 100%; min-height: 200px; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--surface); border: 2px solid var(--accent); border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px 30px; text-align: center; }
+  .card-face.back { transform: rotateY(180deg); border-color: var(--accent2); background: var(--surface2); }
+  .card-face .label { font-size: 11px; color: var(--muted); margin-bottom: 12px; letter-spacing: 1px; text-transform: uppercase; }
+  .card-face .content { font-size: 17px; font-weight: 600; color: #fff; line-height: 1.5; }
+  .card-face.back .content { font-size: 15px; color: var(--text); font-weight: 400; }
+  .fc-controls { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 220px; }
+  .fc-counter { color: var(--muted); font-size: 13px; }
+
+  /* REGION GRID */
+  .region-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 12px 0; }
+  .region-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .region-card h4 { color: var(--accent2); font-size: 14px; margin-bottom: 8px; }
+  .region-card ul { font-size: 13px; padding-left: 16px; }
+  .region-card li { margin-bottom: 3px; }
+
+  .scroll-hint { color: var(--muted); font-size: 12px; text-align: center; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="title">GEE Midterm</span>
+  <button class="active" onclick="show('overview')">Overview</button>
+  <button onclick="show('terms')">Key Terms</button>
+  <button onclick="show('regions')">Regions</button>
+  <button onclick="show('companies')">Companies</button>
+  <button onclick="show('quiz')">Practice Quiz</button>
+  <button onclick="show('flashcards')">Flashcards</button>
+</nav>
+
+<!-- ═══════════════════════════════════════════ OVERVIEW ═══════════════ -->
+<div id="overview" class="section active">
+  <h1>Global Entrepreneurship Ecosystems – Midterm Study Guide</h1>
+  <p style="color:var(--muted)">Covering Modules 1–6 | Up to 20 questions | 30 min | Multiple choice, true/false, fill-in</p>
+
+  <h2>Module 1 – What is Global Entrepreneurship?</h2>
+  <div class="card blue">
+    <h3>Key Definitions</h3>
+    <ul>
+      <li><strong>Global entrepreneurship (Zahra & George, 2002):</strong> "Process of creatively discovering and exploiting opportunities that lie <em>outside</em> a firm's domestic market in the pursuit of competitive advantage."</li>
+      <li><strong>Oviatt & McDougall (2005):</strong> "Discovery, enactment, evaluation and exploitation of opportunities <em>across national borders</em> to create future goods and services."</li>
+      <li><strong>International New Ventures (INVs):</strong> Seek competitive advantage using resources from and selling to <em>multiple countries</em> (Oviatt & McDougall, 1994).</li>
+      <li>In this class: a business must operate in <em>at least 2 markets</em>.</li>
+    </ul>
+  </div>
+  <div class="card green">
+    <h3>Scale of Entrepreneurship</h3>
+    <ul>
+      <li><strong>582+ million</strong> entrepreneurs globally</li>
+      <li>MSMEs = <strong>90%</strong> of all businesses; <strong>2/3</strong> of employment globally (UN, 2022)</li>
+      <li>Create <strong>7 out of 10</strong> formal jobs (World Bank, 2019)</li>
+      <li>For <strong>8 out of 10</strong> entrepreneurs, reducing emissions is a high priority</li>
+    </ul>
+  </div>
+  <div class="card yellow">
+    <h3>5 Drivers of Global Entrepreneurship (Pruthi &amp; Mitra, 2023) — KNOW THESE</h3>
+    <ol>
+      <li>Political and economic developments</li>
+      <li>Proliferation of equity financing outside of developed markets</li>
+      <li>Changing competition</li>
+      <li>Migration and cross-border movements of people</li>
+      <li>Advancements in information, communication and transportation technologies</li>
+    </ol>
+    <p style="margin-top:8px;font-size:13px;color:var(--red)">⚠ "Decline in technology innovation" is <strong>NOT</strong> a driver — this was an actual quiz question.</p>
+  </div>
+
+  <h2>Module 2 – Chasing Unicorns: VCs, Accelerators &amp; Incubators</h2>
+  <div class="card blue">
+    <h3>Startup Valuation Tiers</h3>
+    <div class="tier-grid">
+      <div class="tier"><div class="val">$500M+</div><div class="name">Emerging Unicorn</div></div>
+      <div class="tier"><div class="val">$1B+</div><div class="name">Unicorn</div></div>
+      <div class="tier"><div class="val">$10B+</div><div class="name">Decacorn</div></div>
+      <div class="tier"><div class="val">$100B+</div><div class="name">Hectocorn</div></div>
+      <div class="tier"><div class="val">↓$1B</div><div class="name">Zombicorn</div></div>
+      <div class="tier"><div class="val">🐪</div><div class="name">Camel (long-term profitability focus)</div></div>
+    </div>
+    <p style="font-size:13px;color:var(--muted)">Hectocorn examples: OpenAI, Anthropic, SpaceX, Stripe, Databricks, Canva, Bolt, Monzo</p>
+    <p style="font-size:13px">As of Jan 2026: <strong>1,600+</strong> current unicorns; ~500 exited → <strong>2,000+</strong> total. U.S. produces the most.</p>
+  </div>
+  <div class="card green">
+    <h3>5 Ts for Identifying Unicorns (McKinsey / Berger-de León et al., 2022)</h3>
+    <ul>
+      <li><strong>T</strong>eam</li>
+      <li><strong>T</strong>echnology</li>
+      <li><strong>T</strong>raction</li>
+      <li><strong>T</strong>otal Addressable Market (TAM)</li>
+      <li><strong>T</strong>iming</li>
+    </ul>
+  </div>
+  <div class="card purple">
+    <h3>Accelerators vs. Incubators</h3>
+    <table>
+      <tr><th>Factor</th><th>Accelerator</th><th>Incubator</th></tr>
+      <tr><td>Stage</td><td>Early-stage / Seed</td><td>Idea / Pre-startup</td></tr>
+      <tr><td>Duration</td><td>3–6 months (fixed)</td><td>6–24 months (flexible)</td></tr>
+      <tr><td>Cohort-based</td><td>Yes</td><td>Usually no</td></tr>
+      <tr><td>Equity taken</td><td>Yes (5–10%)</td><td>Rarely</td></tr>
+      <tr><td>Funding</td><td>Seed capital common</td><td>Usually none</td></tr>
+      <tr><td>Goal</td><td>Scale & raise capital; build MVP; pitch day</td><td>Validate idea; get ready for investment</td></tr>
+    </table>
+    <p style="font-size:13px;color:var(--red)">⚠ Key quiz point: A group with only an idea and no MVP → <strong>Incubator</strong>, not accelerator.</p>
+  </div>
+  <div class="card yellow">
+    <h3>Global VC Facts (2025, CB Insights)</h3>
+    <ul>
+      <li>2025 VC funding: <strong>~$469 billion</strong> (highest since 2022)</li>
+      <li><strong>57%+</strong> of capital concentration in <strong>AI-related</strong> funding</li>
+      <li>U.S. investors dominate rankings (esp. post-seed); more diversity at seed stage</li>
+      <li>a16z coined <em>"software is eating the world"</em></li>
+      <li>East Ventures backed Indonesia's first unicorns (Tokopedia, Traveloka)</li>
+    </ul>
+  </div>
+
+  <h2>Module 3 – Global Innovation Hubs &amp; Market Entry</h2>
+  <div class="card blue">
+    <h3>Key Definitions</h3>
+    <ul>
+      <li><strong>Startup (Startup Genome):</strong> "Innovative or technology-driven company founded within the last <em>10 years</em> with technology and/or scalability at the core of its business model."</li>
+      <li><strong>Innovation Ecosystem (Budden & Murray, 2022):</strong> "Places that engage <em>five stakeholder types</em> — research institutions, entrepreneurs, corporations, investors, and governments — linked by a strong social fabric of mutual interest, complementary needs and resources, and trust."</li>
+      <li><strong>Startup Ecosystem (Startup Genome):</strong> "Cluster of startups within a <em>60-mile (100 km) radius</em> of a central point."</li>
+      <li><strong>Ecosystem Value:</strong> Sum of valuations of funded startups (including unicorns) + post-money valuations of exits in the past 2.5 years.</li>
+    </ul>
+  </div>
+  <div class="card green">
+    <h3>3 Types of Innovation Hubs (Davis et al., 2023)</h3>
+    <table>
+      <tr><th>Type</th><th>Example</th><th>Key Stats</th></tr>
+      <tr><td>Smaller Districts</td><td>Tallinn, Estonia</td><td>1,500 startups; 10+ unicorns (Skype, Bolt); 1.3M people</td></tr>
+      <tr><td>Midsize Tech Hubs</td><td>Sao Paulo, Brazil / Bengaluru, India</td><td>SP: 1,350+ startups, 11+ unicorns (NuBank, iFood); BLR: 2,400+ startups, 34+ unicorns (Byju's, Swiggy)</td></tr>
+      <tr><td>Cross-Regional Ecosystems</td><td>Silicon Valley, CA</td><td>15,000+ startups, 377+ unicorns, $90B+ VC (57% of US VC); 3M people</td></tr>
+    </table>
+  </div>
+  <div class="card yellow">
+    <h3>Netflix: Incremental Global Scaling Model</h3>
+    <ul>
+      <li><strong>Stage 1:</strong> Adjacent Markets (Canada) – minimize liability of foreignness</li>
+      <li><strong>Stage 2:</strong> Selective Global Scaling (50 countries) – market attractiveness + big data</li>
+      <li><strong>Stage 3:</strong> Accelerated Global Rollout (190 countries) – multi-language, global algorithms</li>
+    </ul>
+  </div>
+  <div class="card purple">
+    <h3>3 Conditions for Regional Ecosystem Success (Guzman et al., 2023)</h3>
+    <ol>
+      <li>Stakeholder engagement (universities, industry, government, investors, startups)</li>
+      <li>Holistic ecosystem diagnosis</li>
+      <li>Implementable strategic choice</li>
+    </ol>
+    <p style="font-size:13px;color:var(--red)">Biggest risk = <strong>misalignment</strong></p>
+  </div>
+
+  <h2>Module 4 – North America</h2>
+  <div class="card blue">
+    <h3>Rankings (StartupBlink, 2025)</h3>
+    <ul>
+      <li>USA: <strong>#1</strong></li>
+      <li>Canada: <strong>#5</strong></li>
+      <li>Mexico: <strong>#43</strong> globally, <strong>#1 in LATAM</strong></li>
+    </ul>
+  </div>
+  <div class="card green">
+    <h3>U.S. Key Facts</h3>
+    <ul>
+      <li>Known as <em>"entrepreneur-friendly; high risk mindset and experimentation"</em></li>
+      <li>Top sectors: AI, HealthTech, Semiconductor, Web3/Bitcoin, Defense Tech, Data Analytics, Cybersecurity</li>
+      <li><strong>8 of top 20 global AI champions</strong> are U.S. cities (Dealroom, 2026)</li>
+      <li>NYC: fastest growing among top 10; only U.S. city with 25%+ growth</li>
+      <li>Boston: 3,906 startups, 33 unicorns, +17.1% growth; MIT, Harvard; MassChallenge, Techstars Boston, Greentown Labs</li>
+    </ul>
+  </div>
+  <div class="card yellow">
+    <h3>Canada</h3>
+    <ul>
+      <li>Toronto = top-ranked, fastest-growing Canadian city (30%+ growth)</li>
+      <li>Startup Visa Program; Global Skills Strategy; Strategic Innovation Fund (SIF)</li>
+      <li>Fun fact: <strong>Slack was founded in Canada</strong> before moving to U.S.</li>
+      <li>Shopify: founded 2006 (Tobias Lütke); IPO 2015; 5.6M stores in 175+ countries</li>
+    </ul>
+  </div>
+  <div class="card purple">
+    <h3>Mexico</h3>
+    <ul>
+      <li><strong>Kavak</strong> = first Mexican unicorn (2020); used car marketplace; operates in Mexico, Brazil, Argentina, Chile, Middle East</li>
+      <li>US VCs (Sequoia Capital, a16z, 500 Global) investing in Mexico</li>
+      <li>Plata joined unicorn club in 2025</li>
+    </ul>
+  </div>
+  <div class="card red">
+    <h3>Key Accelerator Facts (from class quiz)</h3>
+    <ul>
+      <li><strong>Y Combinator:</strong> Oldest major U.S. accelerator; alumni = Airbnb, Stripe, Coinbase, Reddit, DoorDash, Instacart</li>
+      <li><strong>Startupbootcamp (SBC):</strong> €15,000 for ~8% equity</li>
+      <li><strong>La Maison des Startups LVMH:</strong> Luxury/fashion/premium consumer brands (Paris, Station F)</li>
+      <li><strong>Neo:</strong> Up to $1M committed capital for founders in "-1 to 0" stage (SF, NYC, Bangalore)</li>
+      <li><strong>ERA:</strong> 4 months | <strong>Techstars:</strong> 3 months</li>
+      <li><strong>SparkLabs:</strong> First South Korean accelerator in Global Accelerator Network (GAN)</li>
+      <li><strong>Pier 71:</strong> Joint effort by Maritime & Port Authority of Singapore + NUS Enterprise</li>
+    </ul>
+  </div>
+
+  <h2>Module 5 – East Asia</h2>
+  <div class="card blue">
+    <h3>Region Overview</h3>
+    <ul>
+      <li>East Asia = Japan, North & South Korea, China, Mongolia, Taiwan</li>
+      <li><strong>14 of the top 40</strong> innovation hubs globally are in APAC (Startup Genome, 2025)</li>
+      <li>Key strategies in China/South Korea/Japan: internationalization as core strategy; open innovation; focus on ICT & AI; government policy influence</li>
+    </ul>
+  </div>
+  <div class="card green">
+    <h3>China Rankings (Startup Genome, 2025)</h3>
+    <ul>
+      <li>Beijing: <strong>#5</strong> (+3)</li>
+      <li>Shanghai: <strong>#10</strong> (+1)</li>
+      <li>Shenzhen: <strong>#17</strong> (+11)</li>
+      <li>Hangzhou: <strong>#23</strong> (+13)</li>
+      <li>Guangzhou: <strong>#35</strong> (+6)</li>
+      <li>Hong Kong: <strong>#27</strong> (biggest improvement — moved up from Emerging Ecosystems)</li>
+    </ul>
+    <p style="font-size:13px">China = <strong>2nd largest startup ecosystem globally</strong>. Top global industries: Transportation, Edtech, Hardware & IoT, Automotive, Biotech, Energy & Environment, Agtech, Fintech</p>
+  </div>
+  <div class="card yellow">
+    <h3>South Korea</h3>
+    <ul>
+      <li>"Silicon Valley of South Korea" = <strong>Pangyo Techno Valley (PTV)</strong></li>
+      <li>Seoul building <strong>world's largest startup campus by 2030</strong> (Seoul Startup Policy 2030 — attract 100,000 startups)</li>
+      <li>Key sectors: AI, Deep Tech, Biotech, Gaming, ICT, Fintech, Climate/Energy Tech</li>
+      <li><strong>Coupang:</strong> Founded 2010 by HBS drop-out Bom Kim; "Rocket Delivery"; unicorn 2014; IPO NYSE 2021 (one of largest US listings by Asian company); backed by SoftBank Vision Fund</li>
+    </ul>
+  </div>
+  <div class="card purple">
+    <h3>Japan</h3>
+    <ul>
+      <li>Tokyo (fintech, AI, deep tech), Osaka-Kyoto-Kobe (biotech), Startup City Fukuoka (startup visa)</li>
+      <li><strong>Raksul:</strong> Founded 2009 (Yusuke Matsumoto); digital printing platform; Tokyo Stock Exchange 2018; first Japanese tech startup with R&D center in India (Bengaluru, 2020); unicorn after IPO (non-traditional path)</li>
+    </ul>
+  </div>
+  <div class="card red">
+    <h3>ByteDance / TikTok</h3>
+    <ul>
+      <li>Founded by <strong>Zhang Yiming</strong> (age 36, ex-Microsoft engineer) in 2012; goal: "borderless company"</li>
+      <li>Strategy: Aggressive M&A + dual-version app: <strong>Douyin</strong> (China, 2016) + <strong>TikTok</strong> (global, 2017)</li>
+      <li>1B+ downloads in 150 markets, 75 languages in just 2 years</li>
+      <li>Key acquisition: Musical.ly; invested in Flipagram, Live.me, News Republic</li>
+    </ul>
+  </div>
+
+  <h2>Module 6 – Southeast Asia &amp; Pacific</h2>
+  <div class="card blue">
+    <h3>Super App Definition</h3>
+    <p>A <strong>super app</strong> is a single mobile platform that integrates multiple services — transportation, payments, food delivery, financial services — within one ecosystem.</p>
+    <ul>
+      <li>One-stop platform with one log-in</li>
+      <li>Key element: payment/digital wallet — often provides access to the <em>unbanked</em></li>
+    </ul>
+  </div>
+  <div class="card green">
+    <h3>Grab (Singapore)</h3>
+    <ul>
+      <li>Southeast Asia's leading super app</li>
+      <li>Services: GrabCar/GrabBike, GrabFood, parcel delivery, GrabPay (digital wallet), financial services (loans, insurance)</li>
+      <li>Cross-selling: ride customer → food user → GrabPay adopter → loan recipient</li>
+      <li>Regional from early stage (vs. GoTo's Indonesia-first strategy)</li>
+    </ul>
+  </div>
+  <div class="card green">
+    <h3>GoTo = Gojek + Tokopedia (Indonesia)</h3>
+    <ul>
+      <li>Tokopedia: founded 2009 (William Tanuwijaya); e-commerce</li>
+      <li>Gojek: founded 2010 (Nadiem Makarim); motorcycle taxi → super app</li>
+      <li>Both unicorns 2017–18; Merger 2021 = GoTo ($18B); GoTo IPO 2022 on Indonesia Stock Exchange (first decacorn on SEA exchange)</li>
+      <li>2023: TikTok/ByteDance acquires <strong>75%</strong> of Tokopedia</li>
+      <li>GoTo contributes ~2% of Indonesia's GDP</li>
+    </ul>
+  </div>
+  <div class="card yellow">
+    <h3>Canva (Australia)</h3>
+    <ul>
+      <li>Co-founders: <strong>Melanie Perkins, Cliff Obrecht, Cameron Adams</strong></li>
+      <li>Started as Fusion Books (2007) → Canva launched 2013 (user-friendly design for non-designers)</li>
+      <li>Unicorn: Jan 2018; Decacorn: 2020; ~$40B valuation (2026)</li>
+      <li>260M+ monthly active users; $3.5B revenue (Dec 2025)</li>
+      <li>Used by <strong>95% of the Fortune 500</strong></li>
+      <li>Lesson: needed technical co-founder; relatability with investors; spent time in VC hubs; freemium → enterprise</li>
+    </ul>
+  </div>
+  <div class="card purple">
+    <h3>India</h3>
+    <ul>
+      <li>Dropped to <strong>22nd globally</strong>; Bangalore (#10), New Delhi (#11), Mumbai (#18); 40 cities total</li>
+      <li>Fun fact: <strong>Many CEOs of U.S. tech companies are from India</strong></li>
+      <li>OpenAI's first office in India was in <strong>Delhi</strong> (2025)</li>
+      <li><strong>boAt:</strong> Founded 2016 by Aman Gupta & Sameer Mehta (started with ~$35K); unicorn 2022; Aman Gupta = judge on Shark Tank India; IPO expected 2026</li>
+    </ul>
+  </div>
+  <div class="card blue">
+    <h3>Other Southeast Asia</h3>
+    <ul>
+      <li><strong>Singapore:</strong> #4 globally (StartupBlink 2025); 44% growth rate (highest in top 20); 500+ VCs; key sectors: Ecommerce, Fintech, Deep Tech, Health Tech, Climate Tech</li>
+      <li><strong>Vietnam:</strong> 7 unicorns (MoMo, VNPay, Sky Mavis); 11,500+ startups; focus: AI, semiconductors, green tech; 2nd in SEA for blockchain</li>
+      <li><strong>Thailand:</strong> Centralized around Bangkok; Smart Visa; unicorns: Line Man Wongnai, Flash Express, Ascend Money; 3rd in blockchain in SEA</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ KEY TERMS ═══════════════ -->
+<div id="terms" class="section">
+  <h1>Key Terms &amp; Definitions</h1>
+  <p style="color:var(--muted)">Click a term to expand its definition.</p>
+
+  <div id="terms-list"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════ REGIONS ═══════════════ -->
+<div id="regions" class="section">
+  <h1>Global Innovation Hubs at a Glance</h1>
+
+  <h2>StartupBlink Global Rankings (2025)</h2>
+  <table>
+    <tr><th>Rank</th><th>Country/City</th><th>Notable</th></tr>
+    <tr><td>#1</td><td>🇺🇸 USA</td><td>Most unicorns globally; 8 of top 20 AI cities</td></tr>
+    <tr><td>#4</td><td>🇸🇬 Singapore</td><td>44% growth rate; 500+ VCs; overtook Canada</td></tr>
+    <tr><td>#5</td><td>🇨🇦 Canada</td><td>Toronto fastest-growing; Startup Visa Program</td></tr>
+    <tr><td>#5 (Genome)</td><td>🇨🇳 Beijing</td><td>+3 positions in 2025</td></tr>
+    <tr><td>#10 (Genome)</td><td>🇨🇳 Shanghai</td><td>+1 position in 2025</td></tr>
+    <tr><td>#17 (Genome)</td><td>🇨🇳 Shenzhen</td><td>+11 positions — biggest climber</td></tr>
+    <tr><td>#22</td><td>🇮🇳 India</td><td>Bangalore #10, New Delhi #11, Mumbai #18</td></tr>
+    <tr><td>#27 (Genome)</td><td>🇭🇰 Hong Kong</td><td>Biggest improvement in top 40; 1,200 fintech firms</td></tr>
+    <tr><td>#43</td><td>🇲🇽 Mexico</td><td>#1 in LATAM</td></tr>
+  </table>
+
+  <h2>Regional Snapshot Cards</h2>
+  <div class="region-grid">
+    <div class="region-card">
+      <h4>🇺🇸 Silicon Valley</h4>
+      <ul>
+        <li>15,000+ startups</li>
+        <li>377+ unicorns (OpenAI, Stripe, Discord)</li>
+        <li>$90B+ VC = 57% of U.S. VC (2024)</li>
+        <li>Cross-regional ecosystem type</li>
+      </ul>
+    </div>
+    <div class="region-card">
+      <h4>🇺🇸 NYC</h4>
+      <ul>
+        <li>Fastest growing top-10 U.S. city (25%+)</li>
+        <li>LinkedIn Top Startup #3: Underdog (Brooklyn)</li>
+        <li>Strong fintech, media, consumer</li>
+      </ul>
+    </div>
+    <div class="region-card">
+      <h4>🇺🇸 Boston</h4>
+      <ul>
+        <li>3,906 startups; 33 unicorns</li>
+        <li>+17.1% growth (2025)</li>
+        <li>Sectors: Life Sciences, AI, Robotics</li>
+        <li>MIT, Harvard; MassChallenge</li>
+      </ul>
+    </div>
+    <div class="region-card">
+      <h4>🇨🇦 Toronto</h4>
+      <ul>
+        <li>Canada's top city; 30%+ growth</li>
+        <li>Startup Visa Program</li>
+        <li>Slack founded in Canada</li>
+        <li>Shopify HQ → IPO 2015</li>
+      </ul>
+    </div>
+    <div class="region-card">
+      <h4>🇲🇽 Mexico City</h4>
+      <ul>
+        <li>#43 globally; #1 LATAM</li>
+        <li>Kavak = first Mexican unicorn (2020)</li>
+        <li>Plata joined unicorn club 2025</li>
+        <li>US VCs: Sequoia, a16z, 500 Global</li>
+      </ul>
+    </div>
+    <div class="region-card">
+      <h4>🇪🇪 Tallinn, Estonia</h4>
+      <ul>
+        <li>Smaller district type</li>
+        <li>1,500 startups; 10+ unicorns</li>
+        <li>Skype & Bolt both from Estonia</li>
+        <li>E-government, cybersecurity, blockchain</li>
+      </ul>
+    </div>
+    <div class="region-card">
+      <h4>🇧🇷 Sao Paulo</h4>
+      <ul>
+        <li>1,350+ startups; 11+ unicorns</li>
+        <li>NuBank, iFood</li>
+        <li>22M people; fintech, edtech</li>
+      </ul>
+    </div>
+    <div class="region-card">
+      <h4>🇮🇳 Bengaluru ("Silicon Valley of India")</h4>
+      <ul>
+        <li>2,400+ startups; 34+ unicorns</li>
+        <li>Byju's, Swiggy; 14M people</li>
+        <li>Ranked #10 globally</li>
+        <li>Deep tech, fintech, edtech, health tech</li>
+      </ul>
+    </div>
+    <div class="region-card">
+      <h4>🇮🇳 New Delhi</h4>
+      <ul>
+        <li>Ranked #11 globally; 40 unicorns</li>
+        <li>OpenAI's first India office (2025)</li>
+        <li>18 soonicorns; 19 IPOs in 2025</li>
+      </ul>
+    </div>
+    <div class="region-card">
+      <h4>🇨🇳 China (overall)</h4>
+      <ul>
+        <li>2nd largest startup ecosystem globally</li>
+        <li>Strong: Transportation, Edtech, Hardware/IoT, Automotive, Biotech, Fintech</li>
+        <li>ByteDance/TikTok; Shein</li>
+      </ul>
+    </div>
+    <div class="region-card">
+      <h4>🇭🇰 Hong Kong</h4>
+      <ul>
+        <li>#27 globally (biggest improvement 2025)</li>
+        <li>1,200 fintech companies; 19 unicorns</li>
+        <li>Greater Bay Area access (85M+ people)</li>
+        <li>HashKey Group, ZA International, WeLab</li>
+      </ul>
+    </div>
+    <div class="region-card">
+      <h4>🇰🇷 Seoul / South Korea</h4>
+      <ul>
+        <li>Pangyo Techno Valley = "Silicon Valley of South Korea"</li>
+        <li>World's largest startup campus by 2030</li>
+        <li>AI, Deep Tech, Biotech, Gaming, Fintech</li>
+        <li>Coupang: unicorn 2014, NYSE IPO 2021</li>
+      </ul>
+    </div>
+    <div class="region-card">
+      <h4>🇯🇵 Japan</h4>
+      <ul>
+        <li>Tokyo (AI, fintech), Osaka-Kyoto-Kobe (biotech), Fukuoka (startup visa)</li>
+        <li>Mature economy; large VC + govt funds (JIC)</li>
+        <li>Raksul: Tokyo Stock Exchange 2018</li>
+        <li>SuHi Tech Tokyo = Asia's largest global innovation conference</li>
+      </ul>
+    </div>
+    <div class="region-card">
+      <h4>🇸🇬 Singapore</h4>
+      <ul>
+        <li>#4 globally; 44% growth (top 20 highest)</li>
+        <li>500+ VCs; Peak XV (Sequoia), Vertex, Monk's Hill</li>
+        <li>Grab = leading super app</li>
+        <li>Pro-business, financial stability, low taxes</li>
+      </ul>
+    </div>
+    <div class="region-card">
+      <h4>🇮🇩 Indonesia</h4>
+      <ul>
+        <li>GoTo (Gojek + Tokopedia) contributes ~2% of GDP</li>
+        <li>1,700+ startups; $652M+ total funding</li>
+        <li>Government: Gerakan Nasional 1000 Startup, Merah Putih Fund</li>
+      </ul>
+    </div>
+    <div class="region-card">
+      <h4>🇦🇺 Australia</h4>
+      <ul>
+        <li>Dropped to 12th; challenges: later-stage funding</li>
+        <li>Canva (decacorn, ~$40B)</li>
+        <li>Airwallex ($8B; CEO Jack Zhang turned down $1.2B Stripe offer)</li>
+      </ul>
+    </div>
+    <div class="region-card">
+      <h4>🇻🇳 Vietnam</h4>
+      <ul>
+        <li>7 unicorns: MoMo, VNPay, Sky Mavis</li>
+        <li>11,500+ startups; $20.7B VC raised</li>
+        <li>Focus: AI, semiconductors, green tech</li>
+        <li>2nd in SEA for blockchain</li>
+      </ul>
+    </div>
+    <div class="region-card">
+      <h4>🇹🇭 Thailand</h4>
+      <ul>
+        <li>Bangkok dominates (30× 2nd city)</li>
+        <li>Unicorns: Line Man Wongnai, Flash Express, Ascend Money</li>
+        <li>Smart Visa for foreign founders</li>
+        <li>Thailand 4.0 / Eastern Economic Corridor</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ COMPANIES ═══════════════ -->
+<div id="companies" class="section">
+  <h1>Key Companies &amp; Case Studies</h1>
+
+  <div class="card blue">
+    <span class="tag blue">Australia</span><span class="tag yellow">Decacorn</span>
+    <h3>Canva</h3>
+    <ul>
+      <li>Founders: <strong>Melanie Perkins, Cliff Obrecht, Cameron Adams</strong></li>
+      <li>2007: Fusion Books → 2013: Canva launch (user-friendly design for non-designers)</li>
+      <li>Unicorn Jan 2018 → Decacorn 2020 → ~$40B (2026)</li>
+      <li>260M+ MAU; $3.5B revenue; 95% of Fortune 500</li>
+      <li>Key lesson: needed technical co-founder; freemium → enterprise</li>
+    </ul>
+  </div>
+
+  <div class="card green">
+    <span class="tag green">Singapore</span><span class="tag yellow">Super App</span>
+    <h3>Grab</h3>
+    <ul>
+      <li>SE Asia's #1 super app: ride-hailing, food delivery, parcels, GrabPay, loans/insurance</li>
+      <li>Regional from day 1 (vs. GoTo's Indonesia-first)</li>
+      <li>Cross-selling flywheel: ride → food → payment → financial services</li>
+    </ul>
+  </div>
+
+  <div class="card green">
+    <span class="tag green">Indonesia</span><span class="tag yellow">Super App / Decacorn</span>
+    <h3>GoTo (Gojek + Tokopedia)</h3>
+    <ul>
+      <li>Gojek: 2010, Nadiem Makarim (motorcycle taxi → super app)</li>
+      <li>Tokopedia: 2009, William Tanuwijaya (e-commerce marketplace)</li>
+      <li>Both unicorns 2017–18; Merger 2021; GoTo IPO 2022 (first decacorn on SE Asian exchange)</li>
+      <li>2023: TikTok/ByteDance acquires 75% of Tokopedia</li>
+      <li>~2% of Indonesia's GDP</li>
+    </ul>
+  </div>
+
+  <div class="card purple">
+    <span class="tag blue">China</span><span class="tag yellow">Hectocorn candidate</span>
+    <h3>ByteDance / TikTok</h3>
+    <ul>
+      <li>Founded 2012 by Zhang Yiming (age 36, ex-Microsoft); goal: "borderless company"</li>
+      <li>Douyin (China, 2016) + TikTok (global, 2017)</li>
+      <li>1B+ downloads, 150 markets, 75 languages</li>
+      <li>Algorithm: matches by viewing behavior, not just likes</li>
+    </ul>
+  </div>
+
+  <div class="card yellow">
+    <span class="tag blue">South Korea</span><span class="tag green">Unicorn → NYSE</span>
+    <h3>Coupang</h3>
+    <ul>
+      <li>Founded 2010 by Bom Kim (HBS dropout)</li>
+      <li>"Rocket Delivery": same-day/next-day delivery on own logistics network</li>
+      <li>Unicorn 2014; SoftBank Vision Fund backing; IPO NYSE 2021</li>
+      <li>Skills: bold vision, customer obsession, strong operational execution, global perspective</li>
+    </ul>
+  </div>
+
+  <div class="card blue">
+    <span class="tag blue">Japan</span>
+    <h3>Raksul</h3>
+    <ul>
+      <li>Founded 2009, Yusuke Matsumoto — digital printing platform</li>
+      <li>Tokyo Stock Exchange 2018; R&D center in Bengaluru 2020 (first Japanese tech startup outside Japan)</li>
+      <li>Unicorn after IPO (non-traditional path); asset-light marketplace model</li>
+    </ul>
+  </div>
+
+  <div class="card purple">
+    <span class="tag blue">Canada</span><span class="tag green">Public</span>
+    <h3>Shopify</h3>
+    <ul>
+      <li>Founded 2006, Tobias Lütke & Scott Lake; started as snowboarding store Snowdevil</li>
+      <li>IPO 2015 (skipped classic unicorn path); 2nd largest publicly traded company Canada (2024)</li>
+      <li>5.6M active stores in 175+ countries; 2026 positioning: AI-powered commerce OS</li>
+    </ul>
+  </div>
+
+  <div class="card yellow">
+    <span class="tag yellow">Mexico</span><span class="tag green">Unicorn</span>
+    <h3>Kavak</h3>
+    <ul>
+      <li>First Mexican unicorn (2020)</li>
+      <li>Used car marketplace; operates in Mexico, Brazil, Argentina, Chile, Middle East</li>
+      <li>Founder: Carlos García Ottati</li>
+    </ul>
+  </div>
+
+  <div class="card red">
+    <span class="tag blue">India</span><span class="tag green">Unicorn 2022</span>
+    <h3>boAt</h3>
+    <ul>
+      <li>Founded 2016, Aman Gupta & Sameer Mehta; started with ~$35,000 savings</li>
+      <li>Audio accessories for millennials/Gen Z; overtook Xiaomi and Samsung in India</li>
+      <li>#5 global audio brand (2020); unicorn 2022; 38.5% share of India's wearables market</li>
+      <li>Aman Gupta = judge on Shark Tank India; IPO expected 2026</li>
+    </ul>
+  </div>
+
+  <div class="card blue">
+    <span class="tag blue">USA</span><span class="tag yellow">ClassPass</span>
+    <h3>ClassPass (WorkOut scenario basis)</h3>
+    <ul>
+      <li>NYC-based fitness subscription (formerly Classtivity)</li>
+      <li>Techstars accelerator 2012 → rebranded ClassPass 2014</li>
+      <li>Replicated NYC model in other cities; unicorn in Series E (2020, $285M round)</li>
+    </ul>
+  </div>
+
+  <div class="card green">
+    <span class="tag blue">India</span><span class="tag red">Cautionary Tale</span>
+    <h3>Tata Neu (Cautionary Tale)</h3>
+    <ul>
+      <li>Tata Group launched super app in 2022 during cricket season</li>
+      <li>2nd most downloaded app on Day 2, then failed to sustain interest</li>
+      <li>Lesson: <em>"Big corporate budget and brand does not guarantee success"</em></li>
+      <li>Pivoted to loyalty in ecommerce</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ QUIZ ═══════════════ -->
+<div id="quiz" class="section">
+  <h1>Practice Quiz</h1>
+  <p style="color:var(--muted);margin-bottom:16px">Based on actual quiz questions from Module 6 and material from Modules 1–6. Click an answer to check it.</p>
+
+  <div class="score-bar" id="score-bar" style="display:none">
+    <div class="score-num" id="score-num">0/0</div>
+    <div style="color:var(--muted);font-size:13px">answered correctly</div>
+    <button class="btn outline" onclick="resetQuiz()" style="margin-left:auto">Reset Quiz</button>
+  </div>
+
+  <div id="quiz-container"></div>
+  <button class="btn" onclick="revealAll()" style="margin-top:8px">Reveal All Answers</button>
+  <button class="btn outline" onclick="resetQuiz()" style="margin-top:8px">Reset</button>
+</div>
+
+<!-- ═══════════════════════════════════════════ FLASHCARDS ═══════════════ -->
+<div id="flashcards" class="section">
+  <h1>Flashcards</h1>
+  <p style="color:var(--muted);margin-bottom:20px">Click the card to flip it. Use the arrows to navigate.</p>
+
+  <div class="flashcard-wrap">
+    <div class="flashcard" id="fc" onclick="flipCard()">
+      <div class="card-face front">
+        <div class="label">TERM / QUESTION</div>
+        <div class="content" id="fc-front"></div>
+      </div>
+      <div class="card-face back">
+        <div class="label">ANSWER</div>
+        <div class="content" id="fc-back"></div>
+      </div>
+    </div>
+  </div>
+  <div class="fc-controls">
+    <button class="btn outline" onclick="fcNav(-1)">← Prev</button>
+    <span class="fc-counter" id="fc-counter">1 / 1</span>
+    <button class="btn outline" onclick="fcNav(1)">Next →</button>
+    <button class="btn" onclick="fcShuffle()" style="margin-left:8px">Shuffle</button>
+  </div>
+</div>
+
+<script>
+// ─── NAV ───
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ─── TERMS ───
+const terms = [
+  { term: "Global Entrepreneurship (Zahra & George, 2002)", def: "Process of creatively discovering and exploiting opportunities that lie outside a firm's domestic market in the pursuit of competitive advantage." },
+  { term: "Global Entrepreneurship (Oviatt & McDougall, 2005)", def: "Discovery, enactment, evaluation and exploitation of opportunities across national borders to create future goods and services." },
+  { term: "International New Venture (INV)", def: "A startup that seeks competitive advantage by using resources from and by selling to multiple countries (Oviatt & McDougall, 1994)." },
+  { term: "Unicorn", def: "A privately held startup valued at over $1 billion." },
+  { term: "Decacorn", def: "A privately held startup valued at over $10 billion." },
+  { term: "Hectocorn", def: "A startup valued at over $100 billion (e.g., OpenAI, Anthropic, SpaceX, Stripe)." },
+  { term: "Emerging Unicorn", def: "A private startup valued between $500M–$1B that has found product-market fit and raised millions in VC." },
+  { term: "Zombicorn", def: "A former unicorn that has dropped in value below $1 billion." },
+  { term: "Camel (startup type)", def: "A company focused on growing long-term profitability and sustainability step by step instead of rapid upscaling." },
+  { term: "5 Ts (McKinsey Unicorn Framework)", def: "Team, Technology, Traction, Total Addressable Market (TAM), Timing — the five repeatable strategic patterns behind unicorn creation." },
+  { term: "Innovation Ecosystem (Budden & Murray, 2022)", def: "Places that engage five stakeholder types — research institutions, entrepreneurs, corporations, investors, and governments — linked by a strong social fabric of mutual interest, complementary needs and resources, and trust." },
+  { term: "Startup (Startup Genome)", def: "An innovative or technology-driven company founded within the last 10 years with technology and/or scalability at the core of its business model." },
+  { term: "Startup Ecosystem (Startup Genome)", def: "A cluster of startups and related entities within a 60-mile (100 km) radius of a central point." },
+  { term: "Ecosystem Value", def: "Sum of valuations of funded startups (including unicorns) plus post-money valuations of exits in the past 2.5 years." },
+  { term: "Accelerator", def: "A short (3–6 month), cohort-based, fixed-duration program for early-stage startups to scale and raise capital. Takes 5–10% equity." },
+  { term: "Incubator", def: "A flexible (6–24 month), non-cohort program to help entrepreneurs develop or refine business ideas without a fixed end date. Rarely takes equity. Often connected to universities." },
+  { term: "Super App", def: "A single mobile platform integrating multiple services (transportation, payments, food delivery, financial services) within one ecosystem with one log-in." },
+  { term: "5 Drivers of Global Entrepreneurship (Pruthi & Mitra, 2023)", def: "1) Political & economic developments; 2) Proliferation of equity financing outside developed markets; 3) Changing competition; 4) Migration and cross-border movements; 5) Advancements in information, communication and transportation technologies." },
+  { term: "3 Types of Innovation Hubs (Davis et al., 2023)", def: "1) Smaller Districts (e.g., Tallinn); 2) Midsize Tech Hubs (e.g., Sao Paulo, Bengaluru); 3) Cross-Regional Ecosystems (e.g., Silicon Valley)." },
+  { term: "Pangyo Techno Valley (PTV)", def: "South of Seoul; the 'Silicon Valley of South Korea'." },
+  { term: "What VC coined 'software is eating the world'?", def: "Andreessen Horowitz (a16z)" },
+  { term: "Which VC backed Indonesia's first unicorns?", def: "East Ventures — backed Tokopedia (now GoTo) and Traveloka." },
+  { term: "Y Combinator alumni", def: "Airbnb, Stripe, Coinbase, Reddit, DoorDash, Instacart. It is also the oldest major U.S. accelerator." },
+  { term: "Crunchbase", def: "The primary platform for tracking unicorns, startup valuations, and funding rounds globally." },
+  { term: "Global Entrepreneurship Monitor (GEM)", def: "Tracks general entrepreneurial activity globally — does NOT rank unicorns." },
+  { term: "3 Conditions for Regional Ecosystem Success (Guzman et al.)", def: "1) Stakeholder engagement; 2) Holistic ecosystem diagnosis; 3) Implementable strategic choice. Biggest risk = misalignment." },
+  { term: "Successful exit for a startup", def: "Acquisition by a corporation, IPO, or private equity buyout. Pivoting to a different business model is NOT an exit." },
+  { term: "Netflix Global Scaling Model", def: "Stage 1: Adjacent markets (Canada); Stage 2: Selective global (50 countries); Stage 3: Accelerated global rollout (190 countries)." },
+  { term: "ByteDance founder", def: "Zhang Yiming, age 36, former Microsoft engineer; founded 2012; Douyin (China, 2016) + TikTok (global, 2017)." },
+  { term: "Canva founders", def: "Melanie Perkins, Cliff Obrecht, Cameron Adams (Australia). Started as Fusion Books 2007, launched Canva 2013." },
+  { term: "GoTo = ", def: "Gojek (founded 2010, Nadiem Makarim) + Tokopedia (founded 2009, William Tanuwijaya). Merged 2021. IPO 2022 on Indonesia Stock Exchange. TikTok acquired 75% of Tokopedia in 2023." },
+  { term: "Grab vs GoTo key difference", def: "Grab = regional from early stage; GoTo (Gojek) = Indonesia-first strategy." },
+  { term: "boAt founders", def: "Aman Gupta & Sameer Mehta; founded 2016 in India with ~$35K; unicorn 2022; Aman Gupta is a judge on Shark Tank India." },
+  { term: "Coupang founder & path", def: "Bom Kim (HBS dropout); founded 2010 in South Korea; 'Rocket Delivery'; unicorn 2014; IPO NYSE 2021 backed by SoftBank Vision Fund." },
+  { term: "Singapore ranking", def: "#4 globally (StartupBlink 2025); 44% ecosystem growth rate (one of highest in top 20); 500+ VCs." },
+  { term: "Hong Kong 2025", def: "Biggest improvement in top 40 global ecosystems — moved from Emerging to #27. 1,200 fintech companies; 19 unicorns; access to Greater Bay Area (85M+ people)." },
+  { term: "Where is the 'Silicon Valley of South Korea'?", def: "Pangyo Techno Valley (PTV) — south of Seoul." },
+  { term: "Seoul Startup Policy 2030", def: "Plan to build the world's largest startup campus and attract 100,000 startups and scale-ups by 2030." },
+  { term: "China's startup ecosystem rank", def: "2nd largest globally. Top 5 cities: Beijing (#5), Shanghai (#10), Shenzhen (#17), Hangzhou (#23), Guangzhou (#35) — all improved in 2025." },
+  { term: "2025 VC funding total", def: "~$469 billion globally — highest since 2022 (CB Insights). 57%+ went to AI-related funding." },
+  { term: "MSMEs global share", def: "90% of all businesses; 2/3 of employment globally; create 7 of 10 formal jobs." },
+];
+
+const termsList = document.getElementById('terms-list');
+terms.forEach((t, i) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.style.cursor = 'pointer';
+  card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center" onclick="toggleTerm(${i})">
+    <strong style="color:#fff">${t.term}</strong>
+    <span id="term-arrow-${i}" style="color:var(--muted);font-size:18px">+</span>
+  </div>
+  <div id="term-def-${i}" style="display:none;margin-top:10px;color:var(--muted);font-size:14px">${t.def}</div>`;
+  termsList.appendChild(card);
+});
+
+function toggleTerm(i) {
+  const def = document.getElementById(`term-def-${i}`);
+  const arrow = document.getElementById(`term-arrow-${i}`);
+  const open = def.style.display !== 'none';
+  def.style.display = open ? 'none' : 'block';
+  arrow.textContent = open ? '+' : '−';
+}
+
+// ─── QUIZ ───
+const questions = [
+  {
+    type: "Multiple Choice",
+    q: "Which is NOT a driver of global entrepreneurship according to Pruthi and Mitra (2023)?",
+    options: ["Political and economic developments", "Changing competition", "Decline in technology innovation", "Advancements in information, communication and transportation"],
+    answer: 2,
+    explanation: "The 5 drivers are: political & economic developments, proliferation of equity financing, changing competition, migration, and advancements in ICT. 'Decline in technology innovation' is the opposite of a driver."
+  },
+  {
+    type: "Multiple Choice",
+    q: "What best defines a decacorn?",
+    options: ["A privately held company valued at over $1 billion", "A privately held company valued at over $10 billion", "A privately held company valued at over $100 billion", "A publicly listed company worth $10 billion"],
+    answer: 1,
+    explanation: "$1B+ = Unicorn; $10B+ = Decacorn; $100B+ = Hectocorn. Decacorns must still be privately held."
+  },
+  {
+    type: "Multiple Choice",
+    q: "Companies that are focused on growing long-term profitability step by step instead of rapid upscaling are called…",
+    options: ["Sloth", "Horse", "Zombiecorn", "Camel"],
+    answer: 3,
+    explanation: "Camel — long-term resilience and profitability. Zombiecorn = a unicorn that decreased in value below $1B."
+  },
+  {
+    type: "Multiple Choice",
+    q: "\"Places that engage at least five stakeholder types — research institutions, entrepreneurs, corporations, investors, and governments — linked by a strong social fabric of mutual interest, complementary needs and resources, and trust\" best describes:",
+    options: ["Innovation ecosystems", "Corporate incubators", "Accelerator programs", "Innovation factories"],
+    answer: 0,
+    explanation: "This is the Budden & Murray (2022) definition of Innovation Ecosystems. Corporate incubators and accelerator programs are components within an ecosystem, not the ecosystem itself."
+  },
+  {
+    type: "Multiple Choice",
+    q: "Which publication/database tracks and ranks unicorns?",
+    options: ["The Wall Street Journal", "Crunchbase", "Global Entrepreneurship Monitor (GEM)", "AngelList"],
+    answer: 1,
+    explanation: "Crunchbase is the primary tracker of startup valuations and unicorn status. GEM tracks general entrepreneurial activity. AngelList focuses on fundraising and hiring."
+  },
+  {
+    type: "Multiple Choice",
+    q: "Which country produces the most unicorns to date?",
+    options: ["China", "India", "The UK", "The United States"],
+    answer: 3,
+    explanation: "The U.S. has the most unicorns globally by a wide margin, followed by China and India."
+  },
+  {
+    type: "Multiple Choice",
+    q: "According to Berger-de León et al. (2022) at McKinsey, unicorn creation is driven by the '5 Ts'. Which option best reflects this framework?",
+    options: ["Talent, Technology, Timing, Taxes, and Trust", "Team, Technology, Traction, Total Addressable Market (TAM), and Timing", "Team, Transparency, Territory, Turnover, and Timing", "Technology, Talent, Trade, Timing, and Trust"],
+    answer: 1,
+    explanation: "The 5 Ts are: Team, Technology, Traction, TAM (Total Addressable Market), and Timing."
+  },
+  {
+    type: "Multiple Choice",
+    q: "Which option best describes an accelerator?",
+    options: ["Short program to help early-stage startups scale and raise capital", "Short program for mature privately held companies to prepare for IPO", "University labs to accelerate ideas", "Long-term support for idea-stage startups with no fixed end date"],
+    answer: 0,
+    explanation: "Accelerators are short (3–6 months), cohort-based, fixed-duration programs for early-stage startups. Option D describes an incubator. Options B and C do not match."
+  },
+  {
+    type: "Multiple Choice",
+    q: "A group of university students has a business idea but no MVP yet. They need help refining their idea and developing a business plan over a flexible time frame with mentorship, but no pressure to raise funding immediately. Which type of support program fits them best?",
+    options: ["Raising VC funds", "Attending a Small Business Workshop", "Incubator", "Accelerator"],
+    answer: 2,
+    explanation: "Incubator: idea/pre-startup stage, flexible duration, mentorship-focused, no immediate fundraising pressure. Accelerators require a startup with an MVP and are focused on rapid scaling."
+  },
+  {
+    type: "Multiple Choice",
+    q: "What does NOT constitute a successful exit for a startup?",
+    options: ["Acquisition by corporation", "IPO", "Pivoting to a different business model", "Private equity buy-out"],
+    answer: 2,
+    explanation: "A pivot is a strategic change, not an exit. The three recognized exit paths are: acquisition (M&A), IPO (public listing), and private equity buyout."
+  },
+  {
+    type: "Multiple Choice",
+    q: "Which city is known as the 'Silicon Valley of South Korea'?",
+    options: ["Seoul", "Busan", "Pangyo Techno Valley", "Incheon"],
+    answer: 2,
+    explanation: "Pangyo Techno Valley (PTV), located south of Seoul, is called the Silicon Valley of South Korea."
+  },
+  {
+    type: "Multiple Choice",
+    q: "Which VC firm is credited with coining the phrase 'software is eating the world'?",
+    options: ["Sequoia Capital", "Andreessen Horowitz (a16z)", "SoftBank Vision Fund", "East Ventures"],
+    answer: 1,
+    explanation: "Marc Andreessen of Andreessen Horowitz (a16z) coined this phrase."
+  },
+  {
+    type: "Multiple Choice",
+    q: "Which VC firm backed Indonesia's first unicorns, including Tokopedia and Traveloka?",
+    options: ["Sequoia Capital", "SoftBank", "East Ventures", "Vertex Ventures"],
+    answer: 2,
+    explanation: "East Ventures is credited with backing Indonesia's first unicorns: Tokopedia (now GoTo) and Traveloka."
+  },
+  {
+    type: "Multiple Choice",
+    q: "Which accelerator's alumni include Airbnb, Stripe, Coinbase, Reddit, DoorDash, and Instacart?",
+    options: ["Techstars", "Y Combinator", "ERA", "500 Global"],
+    answer: 1,
+    explanation: "Y Combinator is the oldest major U.S. accelerator and counts all these companies among its alumni."
+  },
+  {
+    type: "True/False",
+    q: "TRUE or FALSE: An incubator typically takes 5–10% equity from startups in exchange for seed funding.",
+    options: ["True", "False"],
+    answer: 1,
+    explanation: "FALSE. Incubators rarely take equity and typically do not provide seed funding. It is accelerators that take 5–10% equity and often provide seed capital."
+  },
+  {
+    type: "True/False",
+    q: "TRUE or FALSE: As of early 2026, the U.S. has the most unicorn companies globally.",
+    options: ["True", "False"],
+    answer: 0,
+    explanation: "TRUE. The U.S. leads globally in unicorn count by a wide margin."
+  },
+  {
+    type: "True/False",
+    q: "TRUE or FALSE: Grab is considered Southeast Asia's leading super app, founded in Indonesia.",
+    options: ["True", "False"],
+    answer: 1,
+    explanation: "FALSE. Grab is Southeast Asia's leading super app, but it is headquartered in Singapore. GoTo/Gojek is Indonesia's leading super app."
+  },
+  {
+    type: "True/False",
+    q: "TRUE or FALSE: Raksul, a Japanese startup, became the first Japanese tech startup to establish an R&D Center of Excellence outside Japan, doing so in Bengaluru, India.",
+    options: ["True", "False"],
+    answer: 0,
+    explanation: "TRUE. Raksul established an R&D Center of Excellence in Bengaluru, India in 2020."
+  },
+  {
+    type: "Fill-in",
+    q: "Fill in: The 5 Ts for identifying unicorns are Team, Technology, Traction, ________, and Timing.",
+    options: ["Total Revenue", "Total Addressable Market (TAM)", "Talent", "Transparency"],
+    answer: 1,
+    explanation: "Total Addressable Market (TAM) is the fourth T. Successful unicorns prioritize large, scalable, often global markets."
+  },
+  {
+    type: "Fill-in",
+    q: "Fill in: According to Pruthi & Mitra (2023), global entrepreneurship is triggered through the early and rapid ________ of new, and often small, firms.",
+    options: ["commercialization", "privatization", "internationalization", "digitalization"],
+    answer: 2,
+    explanation: "Internationalization — global entrepreneurship is triggered through the early and rapid internationalization of new firms."
+  },
+  {
+    type: "Multiple Choice",
+    q: "ByteDance, founded in 2012, launched two versions of its short-video app. Which version was released first for the Chinese market?",
+    options: ["TikTok (2016)", "Douyin (2016)", "TikTok (2017)", "Douyin (2017)"],
+    answer: 1,
+    explanation: "Douyin was launched in 2016 for the Chinese market. TikTok (the global version) launched in 2017."
+  },
+  {
+    type: "Multiple Choice",
+    q: "What year did Canva achieve unicorn status?",
+    options: ["2013", "2016", "2018", "2020"],
+    answer: 2,
+    explanation: "Canva became a unicorn in January 2018. It became a decacorn in 2020."
+  },
+  {
+    type: "Multiple Choice",
+    q: "Which of the following best describes Singapore's ranking and growth in the StartupBlink 2025 report?",
+    options: ["#10 globally with 22% growth", "#4 globally with 44% growth — one of the highest in the top 20", "#2 globally, overtaking the U.S.", "#12 globally with 16% growth"],
+    answer: 1,
+    explanation: "Singapore overtook Canada to reach #4 globally with a 44% growth rate, one of the highest among the top 20 ecosystems."
+  },
+];
+
+let answered = {};
+let correctCount = 0;
+
+function buildQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  answered = {};
+  correctCount = 0;
+  document.getElementById('score-bar').style.display = 'none';
+
+  questions.forEach((q, qi) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-q';
+    div.innerHTML = `<div class="q-type">${q.type} — Q${qi+1} of ${questions.length}</div>
+      <div class="q-text">${q.q}</div>
+      ${q.options.map((o, oi) => `
+        <div class="option" id="opt-${qi}-${oi}" onclick="selectOption(${qi}, ${oi})">
+          <span class="opt-letter">${String.fromCharCode(65+oi)})</span>
+          <span>${o}</span>
+        </div>`).join('')}
+      <div class="explanation" id="exp-${qi}">${q.explanation}</div>`;
+    container.appendChild(div);
+  });
+}
+
+function selectOption(qi, oi) {
+  if (answered[qi] !== undefined) return;
+  answered[qi] = oi;
+
+  const correct = questions[qi].answer;
+  const chosenEl = document.getElementById(`opt-${qi}-${oi}`);
+  const correctEl = document.getElementById(`opt-${qi}-${correct}`);
+
+  if (oi === correct) {
+    chosenEl.classList.add('correct');
+    correctCount++;
+  } else {
+    chosenEl.classList.add('wrong');
+    correctEl.classList.add('reveal-correct');
+  }
+  document.getElementById(`exp-${qi}`).classList.add('show');
+  updateScore();
+}
+
+function updateScore() {
+  const total = Object.keys(answered).length;
+  document.getElementById('score-bar').style.display = 'flex';
+  document.getElementById('score-num').textContent = `${correctCount}/${total}`;
+}
+
+function revealAll() {
+  questions.forEach((q, qi) => {
+    if (answered[qi] !== undefined) return;
+    answered[qi] = q.answer;
+    document.getElementById(`opt-${qi}-${q.answer}`).classList.add('reveal-correct');
+    document.getElementById(`exp-${qi}`).classList.add('show');
+  });
+  updateScore();
+}
+
+function resetQuiz() { buildQuiz(); }
+buildQuiz();
+
+// ─── FLASHCARDS ───
+let fcCards = [...terms];
+let fcIndex = 0;
+let fcFlipped = false;
+
+function renderFC() {
+  const c = fcCards[fcIndex];
+  document.getElementById('fc-front').textContent = c.term;
+  document.getElementById('fc-back').textContent = c.def;
+  document.getElementById('fc-counter').textContent = `${fcIndex + 1} / ${fcCards.length}`;
+  const el = document.getElementById('fc');
+  el.classList.remove('flipped');
+  fcFlipped = false;
+}
+
+function flipCard() {
+  const el = document.getElementById('fc');
+  fcFlipped = !fcFlipped;
+  el.classList.toggle('flipped', fcFlipped);
+}
+
+function fcNav(dir) {
+  fcIndex = (fcIndex + dir + fcCards.length) % fcCards.length;
+  renderFC();
+}
+
+function fcShuffle() {
+  for (let i = fcCards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fcCards[i], fcCards[j]] = [fcCards[j], fcCards[i]];
+  }
+  fcIndex = 0;
+  renderFC();
+}
+
+renderFC();
+</script>
+</body>
+</html>
